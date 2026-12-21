@@ -10,9 +10,9 @@ import static com.xxl.mq.admin.business.util.PartitionUtil.MAX_PARTITION;
 public class HashPartitionRouter implements PartitionRouter {
     @Override
     public int route(String topic, long bizId, Map<String, PartitionUtil.PartitionRange> instancePartitionRange) {
-        String hashKey = topic + "_"+ bizId;
-        return 1 + hashKey.hashCode()>0
-                ?hashKey.hashCode()% MAX_PARTITION
-                :(hashKey.hashCode() & Integer.MAX_VALUE) % MAX_PARTITION;      // range：[0, MAX_PARTITION)]
+        String hashKey = topic + "_" + bizId;
+        int partition = (hashKey.hashCode() & Integer.MAX_VALUE) % MAX_PARTITION;
+        // 仅将余数 0 映射到最后一个分区，保持已有合法分区不变。
+        return partition == 0 ? MAX_PARTITION : partition;
     }
 }

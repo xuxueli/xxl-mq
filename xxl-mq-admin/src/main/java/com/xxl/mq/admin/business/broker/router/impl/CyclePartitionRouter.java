@@ -46,7 +46,7 @@ public class CyclePartitionRouter implements PartitionRouter {
         // valid
         if (MapTool.isEmpty(instancePartitionRange)) {
             // instance empty, Adjust to random-router
-            return ThreadLocalRandom.current().nextInt(MAX_PARTITION);
+            return 1 + ThreadLocalRandom.current().nextInt(MAX_PARTITION);
         }
 
         // cycle id
